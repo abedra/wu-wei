@@ -63,7 +63,7 @@ jobs:
           cargo generate-rpm --output dist
           sed "s/^pkgver=.*/pkgver=${{ needs.version.outputs.version }}/" \
             packaging/linux/PKGBUILD > dist/PKGBUILD
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: linux
           path: |
@@ -117,7 +117,7 @@ jobs:
             $ws\packaging\windows\installer.nsi
           if ($LASTEXITCODE -ne 0) { throw "makensis failed with exit code $LASTEXITCODE" }
           Get-ChildItem "$ws\dist"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows
           path: dist/*.exe
@@ -151,7 +151,7 @@ jobs:
             --app-drop-link 420 180 \
             "dist/Wu-Wei-$v.dmg" "dist/Wu Wei.app" \
             || test -f "dist/Wu-Wei-$v.dmg"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: macos
           path: dist/*.dmg
